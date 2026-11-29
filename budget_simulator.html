@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aurelia School — Annual Budget Simulator</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 12px 14px;
+      line-height: 1.4;
+    }
+    .container { max-width: 1050px; margin: 0 auto; }
+    h1 { font-size: 1.15rem; margin-bottom: 2px; }
+    .subtitle { color: var(--muted); font-size: 0.78rem; margin-bottom: 10px; }
+
+    .kpi-grid {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg);
+      padding: 6px 0 8px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .main-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+    .sliders-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    @media (max-width: 820px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .main-layout { grid-template-columns: 1fr; }
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+    }
+    .kpi-label { font-size: 0.65rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+    .kpi-value { font-size: 1.02rem; font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .pos { color: var(--green); }
+    .neg { color: var(--red); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .card h2 {
+      font-size: 1rem;
+      color: var(--accent);
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    .control { margin-bottom: 14px; }
+    .control:last-child { margin-bottom: 0; }
+    .control-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      margin-bottom: 4px;
+    }
+    .control-val { font-weight: 600; color: var(--accent); }
+    .slider-wrap {
+      padding: 4px 18px;
+    }
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      background: var(--border);
+      border-radius: 999px;
+      outline: none;
+      cursor: pointer;
+      touch-action: pan-y;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid #fff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+      cursor: pointer;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid #fff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+      cursor: pointer;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th { color: var(--muted); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    tr.section-row td {
+      background: rgba(56, 189, 248, 0.07);
+      font-weight: 600;
+      color: var(--accent);
+    }
+    tr.total-row td {
+      font-weight: 700;
+      font-size: 1rem;
+      border-top: 2px solid var(--border);
+      border-bottom: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Aurelia School — Annual Budget Simulator</h1>
+    <p class="subtitle">Adjust sliders to model enrollment, all-inclusive fees, food, books, payroll, and solar offset.</p>
+
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label">Annual Revenue</div>
+        <div class="kpi-value" id="kpiRev">—</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Annual Expenses</div>
+        <div class="kpi-value" id="kpiExp">—</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Net Annual Balance</div>
+        <div class="kpi-value" id="kpiNet">—</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Break-Even Students</div>
+        <div class="kpi-value" id="kpiBE">—</div>
+      </div>
+    </div>
+
+    <div class="main-layout">
+      <div class="sliders-col">
+      <div class="card">
+        <h2>Enrollment &amp; Variable Costs</h2>
+        <div class="control">
+          <div class="control-header"><span>Number of Students</span><span class="control-val" id="vStudents"></span></div>
+          <div class="slider-wrap"><input type="range" id="students" min="5" max="100" step="1" value="50" /></div>
+        </div>
+        <div class="control">
+          <div class="control-header"><span>Annual Fee / Student</span><span class="control-val" id="vFee"></span></div>
+          <div class="slider-wrap"><input type="range" id="fee" min="20000" max="100000" step="1000" value="40000" /></div>
+        </div>
+        <div class="control">
+          <div class="control-header"><span>Lunch &amp; Snacks / Day</span><span class="control-val" id="vFoodDay"></span></div>
+          <div class="slider-wrap"><input type="range" id="foodDay" min="30" max="150" step="5" value="80" /></div>
+        </div>
+        <div class="control">
+          <div class="control-header"><span>School Days / Year</span><span class="control-val" id="vDays"></span></div>
+          <div class="slider-wrap"><input type="range" id="days" min="180" max="230" step="5" value="190" /></div>
+        </div>
+        <div class="control">
+          <div class="control-header"><span>Books &amp; Supplies / Student / Yr</span><span class="control-val" id="vBooks"></span></div>
+          <div class="slider-wrap"><input type="range" id="books" min="1000" max="5000" step="250" value="1500" /></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Staffing (Monthly × 12)</h2>
+        <div class="control">
+          <div class="control-header"><span>Number of Teachers</span><span class="control-val" id="vTeachers"></span></div>
+          <div class="slider-wrap"><input type="range" id="teachers" min="3" max="10" step="1" value="6" /></div>
+        </div>
+        <div class="control">
+          <div class="control-header"><span>Avg Teacher Salary / Mo</span><span class="control-val" id="vTeacherSal"></span></div>
+          <div class="slider-wrap"><input type="range" id="teacherSal" min="8000" max="25000" step="500" value="12000" /></div>
+        </div>
+        <div class="control">
+          <div class="control-header"><span>Admin Staff Salary / Mo</span><span class="control-val" id="vAdminSal"></span></div>
+          <div class="slider-wrap"><input type="range" id="adminSal" min="8000" max="20000" step="500" value="10000" /></div>
+        </div>
+        <div class="control">
+          <div class="control-header"><span>Security Salary / Mo</span><span class="control-val" id="vSecSal"></span></div>
+          <div class="slider-wrap"><input type="range" id="secSal" min="8000" max="15000" step="500" value="10000" /></div>
+        </div>
+        <div class="control">
+          <div class="control-header"><span>Helper Staff Count</span><span class="control-val" id="vHelpers"></span></div>
+          <div class="slider-wrap"><input type="range" id="helpers" min="1" max="4" step="1" value="2" /></div>
+        </div>
+        <div class="control">
+          <div class="control-header"><span>Avg Helper Salary / Mo</span><span class="control-val" id="vHelperSal"></span></div>
+          <div class="slider-wrap"><input type="range" id="helperSal" min="5000" max="10000" step="500" value="8000" /></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Facility, AC &amp; Solar (Annual)</h2>
+        <div class="control">
+          <div class="control-header"><span>AC &amp; Electricity / Yr (Pre-Solar)</span><span class="control-val" id="vPower"></span></div>
+          <div class="slider-wrap"><input type="range" id="power" min="50000" max="350000" step="10000" value="120000" /></div>
+        </div>
+        <div class="control">
+          <div class="control-header"><span>Solar Offset (%)</span><span class="control-val" id="vSolar"></span></div>
+          <div class="slider-wrap"><input type="range" id="solar" min="0" max="90" step="5" value="0" /></div>
+        </div>
+        <div class="control">
+          <div class="control-header"><span>Rent &amp; Maintenance / Yr</span><span class="control-val" id="vRent"></span></div>
+          <div class="slider-wrap"><input type="range" id="rent" min="0" max="600000" step="25000" value="50000" /></div>
+        </div>
+      </div>
+      </div>
+
+      <div class="card">
+        <h2>Annual Financial Breakdown</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Line Item</th>
+            <th>Calculation</th>
+            <th class="num">Annual (₹)</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const fmt = (n) => "₹" + Math.round(n).toLocaleString("en-IN");
+    const ids = [
+      "students", "fee", "foodDay", "days", "books",
+      "teachers", "teacherSal", "adminSal", "secSal", "helpers", "helperSal",
+      "power", "solar", "rent"
+    ];
+    const el = Object.fromEntries(ids.map(id => [id, document.getElementById(id)]));
+
+    function update() {
+      const students = +el.students.value;
+      const fee = +el.fee.value;
+      const foodDay = +el.foodDay.value;
+      const days = +el.days.value;
+      const books = +el.books.value;
+
+      const teachers = +el.teachers.value;
+      const teacherSal = +el.teacherSal.value;
+      const adminSal = +el.adminSal.value;
+      const secSal = +el.secSal.value;
+      const helpers = +el.helpers.value;
+      const helperSal = +el.helperSal.value;
+
+      const power = +el.power.value;
+      const solar = +el.solar.value;
+      const rent = +el.rent.value;
+
+      document.getElementById("vStudents").textContent = students;
+      document.getElementById("vFee").textContent = fmt(fee);
+      document.getElementById("vFoodDay").textContent = fmt(foodDay);
+      document.getElementById("vDays").textContent = days + " days";
+      document.getElementById("vBooks").textContent = fmt(books);
+
+      document.getElementById("vTeachers").textContent = teachers;
+      document.getElementById("vTeacherSal").textContent = fmt(teacherSal);
+      document.getElementById("vAdminSal").textContent = fmt(adminSal);
+      document.getElementById("vSecSal").textContent = fmt(secSal);
+      document.getElementById("vHelpers").textContent = helpers;
+      document.getElementById("vHelperSal").textContent = fmt(helperSal);
+
+      document.getElementById("vPower").textContent = fmt(power);
+      document.getElementById("vSolar").textContent = solar + "%";
+      document.getElementById("vRent").textContent = fmt(rent);
+
+      const revenue = students * fee;
+      const foodCost = students * foodDay * days;
+      const booksCost = students * books;
+      const varPerStudent = foodDay * days + books;
+
+      const teacherCost = teachers * teacherSal * 12;
+      const adminCost = adminSal * 12;
+      const secCost = secSal * 12;
+      const helperCost = helpers * helperSal * 12;
+      const payroll = teacherCost + adminCost + secCost + helperCost;
+
+      const netPower = power * (1 - solar / 100);
+      const fixedTotal = payroll + netPower + rent;
+      const totalExp = foodCost + booksCost + fixedTotal;
+      const net = revenue - totalExp;
+
+      const marginPerStudent = fee - varPerStudent;
+      const breakEven = marginPerStudent > 0 ? Math.ceil(fixedTotal / marginPerStudent) : "∞";
+
+      document.getElementById("kpiRev").textContent = fmt(revenue);
+      document.getElementById("kpiExp").textContent = fmt(totalExp);
+      const kpiNet = document.getElementById("kpiNet");
+      kpiNet.textContent = (net >= 0 ? "+" : "-") + fmt(Math.abs(net));
+      kpiNet.className = "kpi-value " + (net >= 0 ? "pos" : "neg");
+      document.getElementById("kpiBE").textContent = breakEven + (typeof breakEven === "number" ? " students" : "");
+
+      const rows = [
+        { section: "Revenue" },
+        { name: "Student Fees", calc: `${students} × ${fmt(fee)}`, val: revenue },
+        { section: "Variable Costs" },
+        { name: "Lunch & Snacks", calc: `${students} × ${fmt(foodDay)} × ${days} days`, val: -foodCost },
+        { name: "Books & Supplies", calc: `${students} × ${fmt(books)}`, val: -booksCost },
+        { section: "Fixed Payroll (12 Months)" },
+        { name: "Teachers", calc: `${teachers} × ${fmt(teacherSal)} × 12`, val: -teacherCost },
+        { name: "Admin Staff", calc: `1 × ${fmt(adminSal)} × 12`, val: -adminCost },
+        { name: "Security", calc: `1 × ${fmt(secSal)} × 12`, val: -secCost },
+        { name: "Helpers", calc: `${helpers} × ${fmt(helperSal)} × 12`, val: -helperCost },
+        { section: "Facility & Utilities" },
+        { name: "AC & Electricity (Net of Solar)", calc: `${fmt(power)} × (1 - ${solar}%)`, val: -netPower },
+        { name: "Rent & Maintenance", calc: "Annual", val: -rent },
+      ];
+
+      const tbody = document.getElementById("tableBody");
+      tbody.innerHTML = rows.map(r => {
+        if (r.section) return `<tr class="section-row"><td colspan="3">${r.section}</td></tr>`;
+        const sign = r.val < 0 ? "-" : "";
+        return `<tr><td>${r.name}</td><td>${r.calc}</td><td class="num">${sign}${fmt(Math.abs(r.val))}</td></tr>`;
+      }).join("") + `
+        <tr class="total-row">
+          <td>Net Annual Balance</td>
+          <td>${net >= 0 ? "Surplus" : "Deficit"} (${fmt(Math.abs(net) / 12)} / mo)</td>
+          <td class="num ${net >= 0 ? "pos" : "neg"}">${net >= 0 ? "+" : "-"}${fmt(Math.abs(net))}</td>
+        </tr>
+      `;
+    }
+
+    ids.forEach(id => el[id].addEventListener("input", update));
+    update();
+  </script>
+</body>
+</html>
