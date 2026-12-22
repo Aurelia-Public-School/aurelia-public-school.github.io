@@ -11,13 +11,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light">
-  <title>Aurelia Public School | Edavannappara, Kerala</title>
-  <meta name="description" content="Aurelia Public School, Edavannappara, Kerala. A premier, child-centered foundational school dedicated to building the child first through knowledge, character, and purposeful learning.">
+  <title>Aurelia Public School | Edavannappara, Kerala — Admissions Open 2027–28</title>
+  <meta name="description" content="Aurelia Public School, Elamaram Road, Edavannappara, Kerala. CBSE Curriculum, Japan & Finland inspired education. Admissions open 2027–28 for Pre-KG to 2nd Std.">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=2.2">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=3.0">
 </head>
 <body>
 
@@ -27,21 +27,29 @@
       <a href="#" class="brand">
         <img src="assets/logo-crest.png" alt="Aurelia Public School Crest" class="brand-logo-img">
         <div class="brand-text">
-          <h1>Aurelia</h1>
-          <span>Public School • Edavannappara</span>
+          <h1 data-i18n="brandName">Aurelia</h1>
+          <span data-i18n="brandSub">Public School • Edavannappara</span>
         </div>
       </a>
 
-      <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation">☰</button>
+      <div class="nav-right">
+        <div class="lang-toggle" role="group" aria-label="Language Switcher">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="ml">മലയാളം</button>
+        </div>
 
-      <nav class="main-nav" id="mainNav">
-        <ul>
-          <li><a href="#philosophy">Philosophy</a></li>
-          <li><a href="#pedagogy">Learning Blend</a></li>
-          <li><a href="#parent-friendly">Meal Support</a></li>
-          <li><a href="#contact" class="btn btn-accent">Admissions & Contact</a></li>
-        </ul>
-      </nav>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation">☰</button>
+
+        <nav class="main-nav" id="mainNav">
+          <ul>
+            <li><a href="#highlights" data-i18n="navHighlights">Highlights</a></li>
+            <li><a href="#pedagogy" data-i18n="navPedagogy">Learning Blend</a></li>
+            <li><a href="#location" data-i18n="navLocation">Location</a></li>
+            <li><a href="brochure/" data-i18n="navBrochure">Brochure</a></li>
+            <li><a href="#contact" class="btn btn-accent" data-i18n="navAdmissions">Admissions 2027–28</a></li>
+          </ul>
+        </nav>
+      </div>
     </div>
   </header>
 
@@ -52,86 +60,127 @@
         <div class="hero-logo-wrap">
           <img src="assets/logo.png" alt="Aurelia Public School Emblem" class="hero-emblem">
         </div>
-        <span class="badge">Edavannappara, Kerala • Foundational Stage</span>
-        <h2>Inspiring Minds. Shaping Character. <span>Transforming Lives.</span></h2>
-        <p>A child-centered, values-based school dedicated to early childhood and foundational learning. Grounded in 17 years of educational leadership, we build the child first—harmonizing academic grounding with humility, personal responsibility, and the joy of discovery.</p>
+        <div class="admissions-pill">
+          <span class="pill-dot"></span>
+          <span data-i18n="heroBadge">Admissions Open 2027–28 • Pre-KG to 2nd Std.</span>
+        </div>
+        <h2 data-i18n="heroTitle">Where Learning Meets <span>Character.</span></h2>
+        <p class="hero-quote" data-i18n="heroQuote">“The first nine years shape the next ninety.”</p>
+        <p class="hero-desc" data-i18n="heroDesc">A CBSE curriculum school at Edavannappara near Elamaram, inspired by Japan &amp; Finland’s finest early-childhood traditions. Grounded in 24 years of educational leadership, we nurture excellence with humanity.</p>
+
         <div class="hero-actions">
-          <a href="#contact" class="btn btn-primary">Admissions & Contact</a>
-          <a href="#philosophy" class="btn btn-outline">Our Philosophy</a>
+          <a href="#contact" class="btn btn-primary" data-i18n="heroCtaPrimary">Enquire for Admissions</a>
+          <a href="#location" class="btn btn-outline" data-i18n="heroCtaLocation">Campus Location</a>
+        </div>
+
+        <div class="hero-quick-calls">
+          <a href="tel:+919745483774">📞 +91 97454 83774</a>
+          <span class="sep">•</span>
+          <a href="tel:+917012207704">📞 +91 70122 07704</a>
+        </div>
+      </div>
+
+      <!-- Vision & Mission Strip -->
+      <div class="vm-strip">
+        <div class="vm-card">
+          <span class="vm-label" data-i18n="visionLabel">Our Vision</span>
+          <p data-i18n="visionText">To Nurture Excellence with Humanity.</p>
+        </div>
+        <div class="vm-card">
+          <span class="vm-label" data-i18n="missionLabel">Our Mission</span>
+          <p data-i18n="missionText">To Educate the Mind, Enrich the Heart, and Empower the Future.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Core Philosophy ("Build the Child First") -->
-  <section id="philosophy" class="section">
+  <!-- Key Highlights -->
+  <section id="highlights" class="section" style="padding-top: 20px;">
     <div class="container">
       <div class="section-header">
-        <span class="sub-badge">Our Educational Core</span>
-        <h2>Build the Child First</h2>
-        <p>Before competitive pressure and exam anxiety, a child needs deep roots in character, confidence, and foundational mastery.</p>
+        <span class="sub-badge" data-i18n="hlBadge">Key Highlights</span>
+        <h2 data-i18n="hlTitle">A Strong Foundation for Life</h2>
+        <p data-i18n="hlSub">CBSE Curriculum • Pre-KG to 2nd Std. — combining modern learning spaces, wholesome nutrition, and values-centred education.</p>
       </div>
 
       <div class="grid-3">
         <div class="card">
+          <div class="card-icon">🎓</div>
+          <h3 data-i18n="hl1Title">Japan &amp; Finland Inspired Pedagogy</h3>
+          <p data-i18n="hl1Desc">Holistic Pre-KG to 2nd Grade CBSE curriculum blending Japanese habits of cleanliness, calm classrooms, and discipline with Finland’s joyful, pressure-free learning.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🎨</div>
+          <h3 data-i18n="hl2Title">Creative &amp; Experiential Learning</h3>
+          <p data-i18n="hl2Desc">Activity-based modern classrooms encouraging curiosity, hands-on exploration, early literacy through phonics, and independent thinking.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🍎</div>
+          <h3 data-i18n="hl3Title">Nutritious Food</h3>
+          <p data-i18n="hl3Desc">Healthy, freshly prepared balanced meals provided daily at school—taking away the morning lunchbox rush while building mindful dining habits.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">❄️</div>
+          <h3 data-i18n="hl4Title">AC Classrooms</h3>
+          <p data-i18n="hl4Desc">Fully air-conditioned, bright, and calm modern learning spaces designed for children’s comfort and focused attention through Kerala’s warm seasons.</p>
+        </div>
+
+        <div class="card">
           <div class="card-icon">📖</div>
-          <h3>Knowledge & Phonics</h3>
-          <p>Strong early literacy and numeracy. Through systematic synthetic phonics and a natural English-speaking culture, children develop an effortless, lifelong love for reading.</p>
+          <h3 data-i18n="hl5Title">Madrasa Education</h3>
+          <p data-i18n="hl5Desc">Value-based moral studies and religious education integrated within the school setting—two pathways in one convenient, peaceful campus.</p>
         </div>
 
         <div class="card">
           <div class="card-icon">🌱</div>
-          <h3>Character & Values</h3>
-          <p>Honesty, respect, empathy, and humility. We believe discipline should be nurtured with genuine care rather than fear, building emotional confidence and kindness.</p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">🤝</div>
-          <h3>Habits & Cleanliness</h3>
-          <p>Inspired by Japanese schooling traditions—children learn that maintaining their learning environment is a shared responsibility, instilling tidiness, order, and gratitude.</p>
+          <h3 data-i18n="hl6Title">Individual Attention &amp; Care</h3>
+          <p data-i18n="hl6Desc">Guided by 24 years of educational leadership, including 17 years as a CBSE Principal—recognising every child’s uniqueness and supporting their pace.</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- Pedagogical Blend -->
-  <section id="pedagogy" class="section" style="background: #ffffff; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+  <section id="pedagogy" class="section section-alt">
     <div class="container">
       <div class="section-header">
-        <span class="sub-badge">Pedagogical Blend</span>
-        <h2>Synthesizing the World's Finest Traditions</h2>
-        <p>A thoughtful educational model combining structure with creativity and joy.</p>
+        <span class="sub-badge" data-i18n="pedBadge">Pedagogical Blend</span>
+        <h2 data-i18n="pedTitle">Synthesizing the World's Finest Traditions</h2>
+        <p data-i18n="pedSub">A thoughtful educational model combining structure with creativity and joy.</p>
       </div>
 
       <div class="grid-5">
         <div class="pillar-card">
           <div class="flag">🇮🇳</div>
-          <h4>CBSE Systems</h4>
-          <p>Structured academic frameworks, clear milestones, and deep conceptual grounding.</p>
+          <h4 data-i18n="p1Title">CBSE Curriculum</h4>
+          <p data-i18n="p1Desc">Structured academic frameworks, clear milestones, and deep conceptual grounding.</p>
         </div>
 
         <div class="pillar-card">
           <div class="flag">🇬🇧</div>
-          <h4>British Early Literacy</h4>
-          <p>Synthetic phonics, early syllable mastery, and conversational English immersion.</p>
+          <h4 data-i18n="p2Title">British Early Literacy</h4>
+          <p data-i18n="p2Desc">Synthetic phonics, early syllable mastery, and conversational English immersion.</p>
         </div>
 
         <div class="pillar-card">
           <div class="flag">🇫🇮</div>
-          <h4>Finnish Joy</h4>
-          <p>Pressure-free learning, emotional well-being, and nurturing natural childhood curiosity.</p>
+          <h4 data-i18n="p3Title">Finnish Joy</h4>
+          <p data-i18n="p3Desc">Pressure-free learning, emotional well-being, and nurturing natural childhood curiosity.</p>
         </div>
 
         <div class="pillar-card">
           <div class="flag">🇯🇵</div>
-          <h4>Japanese Schooling</h4>
-          <p>Orderly daily routines, shared cleanliness, punctuality, and mutual respect.</p>
+          <h4 data-i18n="p4Title">Japanese Schooling</h4>
+          <p data-i18n="p4Desc">Orderly daily routines, shared cleanliness, punctuality, and mutual respect.</p>
         </div>
 
         <div class="pillar-card">
           <div class="flag">🌿</div>
-          <h4>Montessori & Froebel</h4>
-          <p>Tactile sensory play, manipulative tools, and self-directed early exploration.</p>
+          <h4 data-i18n="p5Title">Montessori &amp; Froebel</h4>
+          <p data-i18n="p5Desc">Tactile sensory play, manipulative tools, and self-directed early exploration.</p>
         </div>
       </div>
     </div>
@@ -142,47 +191,110 @@
     <div class="container">
       <div class="meal-box">
         <div>
-          <span class="sub-badge">Parent-Friendly Innovation</span>
-          <h3>Stress-Free Mornings with School-Provided Meals</h3>
-          <p>Modern parents face an exhausting morning rush trying to prepare and pack multiple lunchboxes before school. Aurelia Public School provides wholesome, freshly prepared meal support at school.</p>
+          <span class="sub-badge" data-i18n="mealBadge">Parent-Friendly Innovation</span>
+          <h3 data-i18n="mealTitle">Stress-Free Mornings with Daily Nutritious Meals</h3>
+          <p data-i18n="mealDesc">Modern parents face an exhausting morning rush trying to prepare and pack lunchboxes before school. Aurelia Public School provides wholesome, freshly prepared meals at school every day.</p>
           
           <ul class="meal-list">
-            <li>No early-morning panic to plan, cook, and pack lunchboxes</li>
-            <li>Fresh, balanced, hygienic nutrition tailored for growing children</li>
-            <li>Communal dining instills table etiquette, gratitude, and mindful eating habits</li>
-            <li>Promotes equality and eliminates peer food comparison</li>
+            <li data-i18n="mealLi1">No early-morning panic to plan, cook, and pack lunchboxes</li>
+            <li data-i18n="mealLi2">Fresh, balanced, hygienic nutrition tailored for growing children</li>
+            <li data-i18n="mealLi3">Communal dining instills table etiquette, gratitude, and mindful eating</li>
+            <li data-i18n="mealLi4">Promotes equality and eliminates peer food comparison</li>
           </ul>
         </div>
 
         <div class="highlight-card">
           <img src="assets/logo-crest.png" alt="Aurelia Crest" style="width: 80px; height: auto; margin-bottom: 14px;">
-          <h4>Small, Attentive Cohort</h4>
-          <p>Intentionally scaled for an intimate group of ~200 children in Edavannappara. Every child is known, closely observed, and supported with warmth.</p>
+          <h4 data-i18n="cohortTitle">Small, Attentive Cohort</h4>
+          <p data-i18n="cohortDesc">Intentionally scaled so every child in Pre-KG to 2nd Std. is personally known, closely observed, and supported with warmth in Edavannappara.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Campus Location & Google Maps Section -->
+  <section id="location" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="sub-badge" data-i18n="locBadge">Visit Our Campus</span>
+        <h2 data-i18n="locTitle">Find Us in Edavannappara</h2>
+        <p data-i18n="locSub">Conveniently located on Elamaram Road, Edavannappara, Vazhakkad — come visit and meet our team.</p>
+      </div>
+
+      <div class="location-grid">
+        <div class="map-wrap">
+          <iframe
+            title="Aurelia Public School Google Maps Location"
+            src="https://maps.google.com/maps?q=Aurelia+Public+School,+Elamaram+Road,+Edavannappara,+Vazhakkad,+Kerala+673640&t=&z=16&ie=UTF8&iwloc=&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen>
+          </iframe>
+        </div>
+
+        <div class="location-info-card">
+          <h3 data-i18n="locCardTitle">Aurelia Public School</h3>
+          <p class="loc-address" data-i18n="locAddress">
+            Elamaram Road, Edavannappara,<br>
+            Vazhakkad, Kerala 673640, India
+          </p>
+
+          <div class="loc-details">
+            <div class="loc-row">
+              <span class="loc-row-label" data-i18n="locAdmissionsLabel">Admissions 2027–28</span>
+              <span class="loc-row-val" data-i18n="locGradesVal">Pre-KG to 2nd Std. (CBSE)</span>
+            </div>
+            <div class="loc-row">
+              <span class="loc-row-label" data-i18n="locPhoneLabel">Call for Admissions</span>
+              <div class="loc-phones">
+                <a href="tel:+919745483774">+91 97454 83774</a>
+                <a href="tel:+917012207704">+91 70122 07704</a>
+              </div>
+            </div>
+            <div class="loc-row">
+              <span class="loc-row-label" data-i18n="locEmailLabel">Email</span>
+              <a href="mailto:info@aureliapublicschool.org" class="loc-link">info@aureliapublicschool.org</a>
+            </div>
+            <div class="loc-row">
+              <span class="loc-row-label">Instagram</span>
+              <a href="https://instagram.com/aureliapublicschool" target="_blank" rel="noopener" class="loc-link">@aureliapublicschool</a>
+            </div>
+          </div>
+
+          <a href="https://maps.app.goo.gl/sxT8Xa56Mbf53SrG6" target="_blank" rel="noopener" class="btn btn-primary" style="width: 100%; margin-top: 18px;" data-i18n="locDirectionsBtn">
+            Open in Google Maps ↗
+          </a>
         </div>
       </div>
     </div>
   </section>
 
   <!-- Contact & Admissions Section -->
-  <section id="contact" class="section" style="padding-top: 0;">
+  <section id="contact" class="section">
     <div id="admissions"></div>
     <div class="container">
       <div class="inquiry-box">
-        <span class="badge" style="background: rgba(201, 151, 62, 0.2); border-color: var(--accent); color: var(--accent-light);">Contact via WhatsApp</span>
-        <h2>Begin Your Child's Journey at Aurelia</h2>
-        <p>Now welcoming inquiries for Pre-Kindergarten, Kindergarten, and Foundational Primary. Fill in your details below to connect directly with our admissions desk on WhatsApp, ready to chat.</p>
+        <span class="badge" style="background: rgba(201, 151, 62, 0.2); border-color: var(--accent); color: var(--accent-light);" data-i18n="ctaBadge">Admissions Open 2027–28</span>
+        <h2 data-i18n="ctaTitle">Begin Your Child's Journey at Aurelia</h2>
+        <p data-i18n="ctaDesc">Now welcoming enquiries for Pre-KG, LKG, UKG, 1st Std., and 2nd Std. Fill in your details below to connect directly with our admissions desk on WhatsApp.</p>
         
         <form id="inquiryForm" class="inquiry-form">
-          <input type="text" id="parentName" placeholder="Parent / Guardian Name" required>
-          <input type="text" id="childGrade" placeholder="Child's Age / Proposed Grade" required>
-          <input type="text" id="parentMessage" placeholder="Specific questions or message (optional)" style="flex: 1 1 100%;">
+          <input type="text" id="parentName" placeholder="Parent / Guardian Name" data-i18n-placeholder="phName" required>
+          <input type="text" id="childGrade" placeholder="Child's Age / Proposed Grade (Pre-KG – 2nd Std.)" data-i18n-placeholder="phGrade" required>
+          <input type="text" id="parentMessage" placeholder="Specific questions or message (optional)" data-i18n-placeholder="phMsg" style="flex: 1 1 100%;">
           <button type="submit" id="inquirySubmit" class="btn btn-whatsapp" style="width: 100%; padding: 14px; font-size: 1rem;">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="vertical-align: middle; margin-right: 8px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="vertical-align: middle; margin-right: 4px;">
               <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
             </svg>
-            Send Inquiry via WhatsApp
+            <span data-i18n="ctaBtn">Send Enquiry via WhatsApp</span>
           </button>
         </form>
+
+        <div class="inquiry-alt-calls">
+          <span data-i18n="ctaOrCall">Or call us directly:</span>
+          <a href="tel:+919745483774">+91 97454 83774</a> /
+          <a href="tel:+917012207704">+91 70122 07704</a>
+        </div>
       </div>
     </div>
   </section>
@@ -199,34 +311,36 @@
               <span style="color: var(--accent-light);">Public School</span>
             </div>
           </div>
-          <p>Inspiring Minds. Shaping Character. Transforming Lives.<br>A premier foundational school in Edavannappara, Kerala.</p>
+          <p data-i18n="footerAbout">Where learning meets character.<br>CBSE Curriculum • Japan &amp; Finland Inspired Education in Edavannappara, Kerala.</p>
         </div>
 
         <div class="footer-col">
-          <h4>Navigation</h4>
+          <h4 data-i18n="footerNavTitle">Navigation</h4>
           <ul>
-            <li><a href="#philosophy">Our Philosophy</a></li>
-            <li><a href="#pedagogy">Global Blend</a></li>
-            <li><a href="#parent-friendly">Meal Support</a></li>
-            <li><a href="#contact">Admissions & Contact</a></li>
+            <li><a href="#highlights" data-i18n="navHighlights">Highlights</a></li>
+            <li><a href="#pedagogy" data-i18n="navPedagogy">Learning Blend</a></li>
+            <li><a href="#location" data-i18n="navLocation">Location</a></li>
+            <li><a href="brochure/" data-i18n="navBrochure">Interactive Brochure</a></li>
+            <li><a href="#contact" data-i18n="navAdmissions">Admissions 2027–28</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4>Contact & Location</h4>
-          <p><strong>Campus:</strong> Edavannappara, Kerala</p>
-          <p><strong>Inquiries:</strong> <a href="#contact" style="color: var(--accent-light); text-decoration: none;">Connect on WhatsApp</a></p>
-          <p><strong>Email:</strong> info@aureliapublicschool.org</p>
-          <p style="margin-top: 8px; color: var(--accent-light);"><em>Learn • Grow • Shine</em></p>
+          <h4 data-i18n="footerContactTitle">Contact &amp; Location</h4>
+          <p data-i18n="footerAddr"><strong>Campus:</strong> Elamaram Road, Edavannappara, Vazhakkad, Kerala 673640</p>
+          <p><strong>Phone:</strong> <a href="tel:+919745483774" class="footer-link">+91 97454 83774</a> • <a href="tel:+917012207704" class="footer-link">+91 70122 07704</a></p>
+          <p><strong>Email:</strong> <a href="mailto:info@aureliapublicschool.org" class="footer-link">info@aureliapublicschool.org</a></p>
+          <p><strong>Instagram:</strong> <a href="https://instagram.com/aureliapublicschool" target="_blank" rel="noopener" class="footer-link">@aureliapublicschool</a></p>
+          <p style="margin-top: 8px; color: var(--accent-light);"><em data-i18n="footerMotto">Where learning meets character</em></p>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <p>&copy; 2026 Aurelia Public School, Edavannappara, Kerala. All rights reserved. | <a href="https://github.com/Aurelia-Public-School/aurelia-public-school.github.io" target="_blank" style="color: var(--accent-light); text-decoration: none;">GitHub Pages</a></p>
+        <p>&copy; 2026 Aurelia Public School, Edavannappara, Kerala. All rights reserved.</p>
       </div>
     </div>
   </footer>
 
-  <script src="js/main.js?v=2.2"></script>
+  <script src="js/main.js?v=3.0"></script>
 </body>
 </html>
