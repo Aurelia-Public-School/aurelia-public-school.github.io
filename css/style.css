@@ -18,7 +18,6 @@
   --radius-lg: 22px;
   --font-heading: 'Cinzel', 'Playfair Display', Georgia, serif;
   --font-body: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-ml: 'Noto Sans Malayalam', 'Inter', sans-serif;
 }
 
 * {
@@ -39,38 +38,6 @@ body {
   background-color: var(--bg-page);
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
-}
-
-/* Malayalam Typography Overrides */
-html[lang="ml"] body,
-html[lang="ml"] h1,
-html[lang="ml"] h2,
-html[lang="ml"] h3,
-html[lang="ml"] h4,
-html[lang="ml"] .btn,
-html[lang="ml"] input {
-  font-family: var(--font-ml);
-}
-
-html[lang="ml"] .hero h2 {
-  font-size: 2.25rem;
-  line-height: 1.38;
-  font-weight: 800;
-}
-
-html[lang="ml"] .section-header h2 {
-  font-size: 1.85rem;
-  line-height: 1.35;
-}
-
-html[lang="ml"] .brand-text h1 {
-  font-size: 1.2rem;
-  letter-spacing: 0;
-}
-
-html[lang="ml"] .brand-text span {
-  letter-spacing: 0.4px;
-  text-transform: none;
 }
 
 .container {
@@ -136,45 +103,6 @@ header.site-header {
   color: var(--accent);
   font-weight: 600;
   display: block;
-}
-
-/* Language Toggle Pill */
-.lang-toggle {
-  display: inline-flex;
-  align-items: center;
-  background: #f1ece1;
-  border: 1px solid var(--border-color);
-  border-radius: 999px;
-  padding: 3px;
-  gap: 2px;
-  flex-shrink: 0;
-}
-
-.lang-btn {
-  border: none;
-  background: transparent;
-  color: var(--text-muted);
-  font-size: 0.78rem;
-  font-weight: 600;
-  padding: 5px 11px;
-  border-radius: 999px;
-  cursor: pointer;
-  transition: all 0.18s ease;
-  line-height: 1.2;
-}
-
-.lang-btn[data-lang="ml"] {
-  font-family: var(--font-ml);
-}
-
-.lang-btn.active {
-  background: var(--primary);
-  color: #fff;
-  box-shadow: 0 2px 6px rgba(16, 56, 43, 0.18);
-}
-
-.lang-btn:hover:not(.active) {
-  color: var(--primary);
 }
 
 nav.main-nav ul {
@@ -903,9 +831,6 @@ footer.site-footer {
   }
   .hero h2 {
     font-size: 1.9rem;
-  }
-  html[lang="ml"] .hero h2 {
-    font-size: 1.6rem;
   }
   .brand-text span {
     display: none;
